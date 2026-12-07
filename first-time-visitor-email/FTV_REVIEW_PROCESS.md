@@ -6,6 +6,12 @@ For Marlene, Brenda, Virginia — and anyone else at RPC maintaining a TouchPoin
 
 The FTV report pulls new-visitor connect cards, Children's/Student Ministry new-record adds, and prayer requests for Central and Parker Square each week. It still takes real editing before it goes out. Brenda's list of what she corrects breaks into two different problems: real bugs in the report's query logic, and gaps in what gets entered into TouchPoint at check-in that no report can fix after the fact. Keeping those separate is the point of this doc.
 
+## FTV Check page (built 2026-12-07, not yet deployed)
+
+`RPC_FTVCheck.py` is a read-only page to open before sending. It runs the same rules as the email and shows why each person is on the list, puts a yellow note on rows that are probably wrong (volunteer group, enrolled but never checked in, adult in the student list, no child in a CM family, couple with two cards), a gray note on missing birthdate, gender, address or parent, and lists anyone the email will drop because their record has no campus. Fix the record in TouchPoint, reload, then open the email preview and send as usual. It never sends and never shows prayer request text.
+
+Deploy: Admin > Advanced > Special Content > Python Scripts > +New, name `RPC_FTVCheck`, paste, open `/PyScript/RPC_FTVCheck`. Run `sql/RPC_FTVCheck_Test_1_Summary.sql` first (counts only) to see how often each note fires over 5 and 35 days. The volunteer and "never checked in" notes are guesses until the team confirms them for a few weeks.
+
 ## Weekly review checklist
 
 | What you see | Why it happens | What to do |

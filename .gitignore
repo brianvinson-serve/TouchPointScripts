@@ -21,3 +21,6 @@ data-dictionary-expander/sql/focused/RPC_StaffDirectory.sql
 
 # Live query output with member names/prayer text -- never commit
 first-time-visitor-email/*.xlsx
+
+# FTV Check live exports (names) -- never commit
+first-time-visitor-email/exports/
